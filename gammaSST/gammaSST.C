@@ -545,6 +545,11 @@ gammaSST<BasicTurbulenceModel>::gammaSST
             1.
         )
     ),
+
+    #if (OPENFOAM > 2606)
+    y_(wallDist::New(this->mesh_).y()),
+    #endif
+
     gammaInt_
     (
         IOobject
